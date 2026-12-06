@@ -1,0 +1,21 @@
+{
+  "artifact": "data\\processed\\stops.parquet",
+  "code_hash": "f021369430ba",
+  "raw_hashes": {
+    "gtfs_subway": "acb122715bd90aea",
+    "gtfs_b": "d3d1113cbb4038d8",
+    "gtfs_busco": "79c19bca2eb715c9",
+    "gtfs_q": "c0e41b1c74bc7171",
+    "gtfs_m": "90ec42315b57b218",
+    "mta_subway_stations": "d5094fc7b3678cb8",
+    "county_boundaries": "99d6597b1fc7767d",
+    "areawater_kings": "4888951797c7f2a5"
+  },
+  "service_date": "20261118",
+  "graph_version": null,
+  "demand_version": null,
+  "seed": 42,
+  "run_mode": "poc-midpoint",
+  "created": "2026-11-30T14:04:37",
+  "bus_buffer_m": 3000
+}

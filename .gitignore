@@ -1,0 +1,18 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+
+# regenerable data (rebuild with: python -m transit_project run --config config.yaml --through T40)
+data/raw/*
+!data/raw/SOURCES.json
+data/interim/
+data/cache/
+data/graphs/
+data/processed_buffer5000/
+
+# logs / submission-only files
+runs/full_run.log
+report/*GenAI_Chat_History*.pdf

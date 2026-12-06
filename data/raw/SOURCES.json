@@ -1,0 +1,117 @@
+{
+  "gtfs_subway": {
+    "id": "gtfs_subway",
+    "kind": "gtfs_static",
+    "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+    "filename": "gtfs_subway.zip",
+    "retrieved_utc": "2026-11-11T18:30:39Z",
+    "sha256": "acb122715bd90aeacf61f4559722ccf0b7de9c63317200a6dd7480246488f1e6",
+    "bytes": 5606305
+  },
+  "gtfs_b": {
+    "id": "gtfs_b",
+    "kind": "gtfs_static",
+    "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_b.zip",
+    "filename": "gtfs_b.zip",
+    "retrieved_utc": "2026-11-11T18:30:40Z",
+    "sha256": "d3d1113cbb4038d89982e97956a3891c748f8611ec7fdc8e22492ed7a9e4ed32",
+    "bytes": 17046285
+  },
+  "gtfs_busco": {
+    "id": "gtfs_busco",
+    "kind": "gtfs_static",
+    "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_busco.zip",
+    "filename": "gtfs_busco.zip",
+    "retrieved_utc": "2026-11-11T18:30:41Z",
+    "sha256": "79c19bca2eb715c9032713c96e16c28a7c922d5916e5c3bd720d5f42ca4d0b87",
+    "bytes": 8446523
+  },
+  "gtfs_q": {
+    "id": "gtfs_q",
+    "kind": "gtfs_static",
+    "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_q.zip",
+    "filename": "gtfs_q.zip",
+    "retrieved_utc": "2026-11-11T18:30:41Z",
+    "sha256": "c0e41b1c74bc71714ed7bc79abc0c2fd5e5fdc0ba7291f695658c1b7896b307f",
+    "bytes": 5983145
+  },
+  "gtfs_m": {
+    "id": "gtfs_m",
+    "kind": "gtfs_static",
+    "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_m.zip",
+    "filename": "gtfs_m.zip",
+    "retrieved_utc": "2026-11-11T18:30:42Z",
+    "sha256": "90ec42315b57b218cbdc8096e36b2b850db8d20d23e231585c4bf6d6fd1cc16f",
+    "bytes": 8322100
+  },
+  "mta_subway_stations": {
+    "id": "mta_subway_stations",
+    "kind": "station_reference",
+    "url": "https://data.ny.gov/api/views/39hk-dx4f/rows.csv?accessType=DOWNLOAD",
+    "filename": "mta_subway_stations.csv",
+    "retrieved_utc": "2026-11-11T18:30:43Z",
+    "sha256": "d5094fc7b3678cb84cc686912ca30def57115a78a197dd5d69b00dccd52bd4c6",
+    "bytes": 69292
+  },
+  "ridership_peak_agg": {
+    "id": "ridership_peak_agg",
+    "kind": "hourly_ridership_filtered",
+    "url": "https://data.ny.gov/resource/5wq4-mkjj.csv",
+    "params": {
+      "$select": "station_complex_id, station_complex, borough, latitude, longitude, date_trunc_ymd(transit_timestamp) AS day, date_extract_hh(transit_timestamp) AS hh, sum(ridership) AS entries, count(*) AS n_rows",
+      "$where": "transit_mode='subway' AND transit_timestamp >= '2026-09-14T00:00:00' AND transit_timestamp < '2026-10-24T00:00:00' AND date_extract_hh(transit_timestamp) IN (7,8,9) AND date_extract_dow(transit_timestamp) BETWEEN 1 AND 5",
+      "$group": "station_complex_id, station_complex, borough, latitude, longitude, day, hh",
+      "$limit": 500000
+    },
+    "dataset": "5wq4-mkjj MTA Subway Hourly Ridership: Beginning 2025",
+    "filename": "ridership_peak_2026-09-14_2026-10-23.csv",
+    "retrieved_utc": "2026-11-11T18:30:52Z",
+    "sha256": "ffc1532a136dcb9f1f9cc9f8b60d270cf2424276c1cdb82743171e0f06fe1af1",
+    "bytes": 3908910
+  },
+  "lodes_od_main_jt01_2023": {
+    "id": "lodes_od_main_jt01_2023",
+    "kind": "lodes_od",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ny/od/ny_od_main_JT01_2023.csv.gz",
+    "filename": "ny_od_main_JT01_2023.csv.gz",
+    "retrieved_utc": "2026-11-11T18:31:12Z",
+    "sha256": "3adc9ecd65712f314ee30bd642c99a95027f4107efdf85a3f31d5a78c9a23e58",
+    "bytes": 41054012
+  },
+  "lodes_xwalk_ny": {
+    "id": "lodes_xwalk_ny",
+    "kind": "lodes_geography",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ny/ny_xwalk.csv.gz",
+    "filename": "ny_xwalk.csv.gz",
+    "retrieved_utc": "2026-11-11T18:31:15Z",
+    "sha256": "c542fc2af8a86d3f1fed5942bd496a4edea11e7c39a7821679546fc79f69792c",
+    "bytes": 5210370
+  },
+  "lodes_tech_doc": {
+    "id": "lodes_tech_doc",
+    "kind": "documentation",
+    "url": "https://lehd.ces.census.gov/doc/help/onthemap/LODESTechDoc.pdf",
+    "filename": "LODESTechDoc.pdf",
+    "retrieved_utc": "2026-11-11T18:31:15Z",
+    "sha256": "3eb8fdfdc0f44a2fc1cc7ac73bcac912bd6657aa7132a131e1b1a4652cc65822",
+    "bytes": 403433
+  },
+  "county_boundaries": {
+    "id": "county_boundaries",
+    "kind": "geography",
+    "url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip",
+    "filename": "cb_2023_us_county_500k.zip",
+    "retrieved_utc": "2026-11-11T18:31:16Z",
+    "sha256": "99d6597b1fc7767deef62e01d28d8b5dcbd578e151855f7dc0d173cbf5bf0868",
+    "bytes": 11630077
+  },
+  "areawater_kings": {
+    "id": "areawater_kings",
+    "kind": "geography",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_36047_areawater.zip",
+    "filename": "tl_2023_36047_areawater.zip",
+    "retrieved_utc": "2026-11-11T18:31:16Z",
+    "sha256": "4888951797c7f2a5934d263572e02c3a72f72edbedea1c3efbda0cca15b1ef67",
+    "bytes": 67622
+  }
+}

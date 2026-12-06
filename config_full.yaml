@@ -1,0 +1,53 @@
+spec_version: '1.0'
+mode: full
+seed: 42
+study:
+  analysis_area_geojson: data/processed/analysis_area_kings.geojson  # Kings County, provisional (ASSUMPTIONS A1)
+  bus_buffer_m: 3000
+  sensitivity_buffer_m: 5000
+  keep_full_subway: true
+service:
+  date: '2026-11-18'
+  timezone: America/New_York
+  start: '07:00:00'
+  end: '10:00:00'  # half-open window
+access:
+  endpoint_max_m: 800
+  max_subway_candidates: 2  # distinct complexes, then eligible platforms
+  max_bus_candidates: 2
+  subway_bus_walk_m: 500
+  bus_bus_walk_m: 300
+  subway_interchange_rule: official_then_documented
+  walk_speed_mps: 1.3
+  barrier_rule: exclude_unverified_suspect_links
+cost:
+  wait_rule: fixed
+  subway_wait_min: 5
+  bus_wait_min: 5
+  reboarding_penalty_min: 5
+  half_frequency_wait_cap_min: null
+data:
+  ridership_start: '2026-09-14'
+  ridership_end: '2026-10-23'
+  lodes_year: 2023
+  lodes_job_type: JT01
+  lodes_weight_column: S000
+  sources_manifest: data/raw/SOURCES.json
+sampling:
+  poc_max_od_rows: 500
+  poc_closures: 3
+  full_max_od_rows: 20000  # from T00B benchmark (runs/poc_*/T00B)
+  full_closures: 29  # from T00B benchmark
+resources:
+  routing_budget_seconds: 3600
+  memory_budget_gb: 4
+  pilot_sources: 20
+model:
+  folds: 5
+  optional_ridge: false
+  optional_combined_betweenness: false
+paths:
+  raw: data/raw
+  processed: data/processed
+  graphs: data/graphs
+  runs: runs
